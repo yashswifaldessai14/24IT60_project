@@ -1,0 +1,57 @@
+<html>
+    <head>
+    </head>
+    <body>
+        <h1>Simple Calculation</h1>
+        <label> Enter Number1</label>
+        <input type="number" id="n1">
+        <br>
+        <br>
+        <label>Enter Number2</label>
+        <input type="number" id="n2">
+        <br>
+        <br>
+        <button onclick="setoperator('+')">+</button>
+        <button onclick="setoperator('-')">-</button>
+        <button onclick="setoperator('*')">*</button>
+        <button onclick="setoperator('/')">/</button>
+        
+        <h3> Selected Operator:</h3>
+        <input type ="text" id="operator" readonly><br>
+        <button onclick="calculate()">Calculate</button><br>
+
+        <h3> answer:</h3> 
+        <input type="number" id="result">
+    <script>
+        function setoperator(op){
+            document.getElementById("operator").value =op;
+        }
+        
+        function calculate(){
+            let n1=parseFloat(document.getElementById("n1").value);
+            let n2=parseFloat(document.getElementById("n2").value);
+            let operator=document.getElementById("operator").value;
+
+            switch (operator) {
+                case '+':
+                result = n1 + n2;
+               
+                break;
+                case '-':
+                result = n1 - n2;
+              
+                break;
+                case '*':
+                result = n1 * n2;
+                break;
+                case '/':
+                result = n1 / n2;
+                break;
+                default:
+                result = 'Error: Invalid operator';
+            }
+             document.getElementById("result").value =result;
+        }      
+    </script>
+    </body>
+</html>

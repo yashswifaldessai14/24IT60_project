@@ -1,0 +1,39 @@
+<html>
+    <head>
+        <body>
+        <h2>Javascript + HTML</h2>
+        <br>
+        <br>
+        <h1>Prime Number Checker</h1>
+
+    <label for="numberInput">Enter a number:</label>
+    <input type="number" id="numberInput" />
+    <button onclick="isPrime()">Check</button>
+    <p id="output"></p>
+
+    <script>
+function checkPrime() {
+  var num = document.getElementById("number").value;
+  var isPrime = true;
+
+  if (num <= 1) {
+    isPrime = false;
+  } else {
+    for (var i = 2; i < num; i++) {
+      if (num % i == 0) {
+        isPrime = false;
+        break;
+      }
+    }
+  }
+
+  if (isPrime) {
+    document.getElementById("output").innerHTML = num + " is a Prime Number.";
+  } else {
+    document.getElementById("output").innerHTML = num + " is NOT a Prime Number.";
+  }
+}
+</script>
+        </body>
+    </head>
+</html>
